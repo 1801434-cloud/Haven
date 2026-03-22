@@ -205,7 +205,7 @@ export default function LandingPage({ onLogin }) {
               <li>✓ 360° panorama viewer</li>
               <li>✗ Cannot edit records</li>
             </ul>
-            <button className="btn btn-outline" style={{ width: '100%', marginTop: 'auto' }} onClick={() => onLogin('user')}>
+            <button className="btn btn-primary" style={{ width: '100%', marginTop: 'auto' }} onClick={() => onLogin('user')}>
               Enter Visitor Portal →
             </button>
           </div>

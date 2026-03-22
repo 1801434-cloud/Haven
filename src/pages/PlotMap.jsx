@@ -69,45 +69,47 @@ export default function PlotMap({ records, onRefresh, toast }) {
             </div>
           </div>
 
-          {/* Column headers */}
-          <div style={{ display: 'flex', gap: '3px', paddingLeft: '38px', marginBottom: '3px' }}>
-            {Array.from({ length: COLS }, (_, i) => (
-              <div key={i} style={{ width: '42px', textAlign: 'center', fontSize: '.62rem', color: 'var(--text-muted)' }}>
-                {i + 1}
-              </div>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', gap: '3px' }}>
-            {/* Row labels */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-              {Array.from({ length: ROWS }, (_, r) => (
-                <div key={r} style={{ width: '32px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.62rem', color: 'var(--text-muted)' }}>
-                  R{r + 1}
+          <div className="plot-grid-container">
+            {/* Column headers */}
+            <div style={{ display: 'flex', gap: '3px', paddingLeft: '38px', marginBottom: '3px' }}>
+              {Array.from({ length: COLS }, (_, i) => (
+                <div key={i} style={{ width: 'var(--plot-cell)', textAlign: 'center', fontSize: '.62rem', color: 'var(--text-muted)' }}>
+                  {i + 1}
                 </div>
               ))}
             </div>
-            {/* Grid cells */}
-            <div className="plot-grid" style={{ gridTemplateColumns: `repeat(${COLS},42px)`, gridTemplateRows: `repeat(${ROWS},42px)` }}>
-              {Array.from({ length: ROWS }, (_, r) =>
-                Array.from({ length: COLS }, (_, c) => {
-                  const rec = getRecord(r + 1, c + 1)
-                  const st  = rec ? rec.status : 'available'
-                  return (
-                    <div
-                      key={`${r}-${c}`}
-                      className={`plot-cell ${st}`}
-                      onClick={() => handlePlotClick(r + 1, c + 1)}
-                      title={rec ? rec.deceased_name : `Empty – ${activeSection}${r + 1}${c + 1}`}
-                    >
-                      {rec ? (st === 'occupied' ? '✟' : st === 'reserved' ? '🔒' : '') : ''}
-                      <div className="tooltip">
-                        {rec ? rec.deceased_name : `Plot ${activeSection}-${r + 1}${c + 1} · Available`}
+
+            <div style={{ display: 'flex', gap: '3px', overflowX: 'auto', paddingBottom: '6px' }}>
+              {/* Row labels */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', flex: '0 0 auto' }}>
+                {Array.from({ length: ROWS }, (_, r) => (
+                  <div key={r} style={{ width: '32px', height: 'var(--plot-cell)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.62rem', color: 'var(--text-muted)' }}>
+                    R{r + 1}
+                  </div>
+                ))}
+              </div>
+              {/* Grid cells */}
+              <div className="plot-grid" style={{ gridTemplateColumns: `repeat(${COLS}, var(--plot-cell))`, gridTemplateRows: `repeat(${ROWS}, var(--plot-cell))`, flex: '0 0 auto' }}>
+                {Array.from({ length: ROWS }, (_, r) =>
+                  Array.from({ length: COLS }, (_, c) => {
+                    const rec = getRecord(r + 1, c + 1)
+                    const st  = rec ? rec.status : 'available'
+                    return (
+                      <div
+                        key={`${r}-${c}`}
+                        className={`plot-cell ${st}`}
+                        onClick={() => handlePlotClick(r + 1, c + 1)}
+                        title={rec ? rec.deceased_name : `Empty – ${activeSection}${r + 1}${c + 1}`}
+                      >
+                        {rec ? (st === 'occupied' ? '✟' : st === 'reserved' ? '🔒' : '') : ''}
+                        <div className="tooltip">
+                          {rec ? rec.deceased_name : `Plot ${activeSection}-${r + 1}${c + 1} · Available`}
+                        </div>
                       </div>
-                    </div>
-                  )
-                })
-              )}
+                    )
+                  })
+                )}
+              </div>
             </div>
           </div>
         </div>
